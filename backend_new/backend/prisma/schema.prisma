@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  password  String
+  name      String
+  campaigns Campaign[]
+  createdAt DateTime   @default(now())
+}
+
+model Campaign {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  teacher     User         @relation(fields: [teacherId], references: [id])
+  teacherId   String
+  submissions Submission[]
+  createdAt   DateTime     @default(now())
+}
+
+model Submission {
+  id              String   @id @default(uuid())
+  campaign        Campaign @relation(fields: [campaignId], references: [id])
+  campaignId      String
+  studentName     String
+  rollNo          String
+  course          String
+  enrolledSwayam  Boolean
+  screenshotUrl   String
+  submittedAt     DateTime @default(now())
+}
